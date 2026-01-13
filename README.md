@@ -1,4 +1,5 @@
 # Intenção Antes da Navegação
+
 Extensão do Chrome (Manifest V3) feita para quebrar navegação automática.
 
 Em vez de tentar “bloquear sites”, ela cria fricção deliberada: toda nova aba começa pedindo intenção + tempo. O objetivo é tornar o impulso visível, custoso e registrável — sem gamificação, sem moralismo.
