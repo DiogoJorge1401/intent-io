@@ -76,9 +76,9 @@ function isVagueIntent(text) {
     const t = String(text ?? "").trim();
     if (!t) return false;
 
-    // Regra simples: menos de duas palavras => intenção vaga.
+    // Regra simples: até duas palavras => intenção vaga.
     const words = t.match(/[A-Za-zÀ-ÖØ-öø-ÿ0-9]+/g) || [];
-    return words.length < 2;
+    return words.length <= 2;
 }
 
 async function getRecentIntents() {

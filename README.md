@@ -18,7 +18,7 @@ Em vez de tentar “bloquear sites”, ela cria fricção deliberada: toda nova 
 1. Abra uma nova aba (`Ctrl+T`).
 2. Espere a **pausa intencional** (delay) terminar.
 3. Escreva sua intenção.
-4. Se a intenção for **vaga** (menos de 2 palavras), um campo extra aparece e fica **obrigatório** (“o que você quer obter?”).
+4. Se a intenção for **vaga** (até 2 palavras), um campo extra aparece e fica **obrigatório** (“o que você quer obter?”).
 5. Selecione a duração (5/10/25 min) e a consequência.
 6. Clique em **Liberar navegação**.
 
@@ -40,7 +40,7 @@ Ao clicar no ícone da extensão, abre um popup com:
 
 - Substitui a nova aba (`chrome_url_overrides`) por uma tela que exige intenção explícita.
 - Delay inicial proposital para interromper o piloto automático.
-- Intenção com validação simples de vagueza: **menos de 2 palavras ⇒ pede clareza**.
+- Intenção com validação simples de vagueza: **até 2 palavras ⇒ pede clareza**.
 
 ### Presets e recentes
 
