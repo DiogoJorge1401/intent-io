@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intenção</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <div class="title">Intenção</div>
+        <div class="sub" id="now"></div>
+      </header>
+
+      <section class="card" aria-label="Atalhos">
+        <button id="openNewtab" class="btn" type="button">Abrir intenção</button>
+        <button id="refresh" class="btn btnGhost" type="button">Atualizar</button>
+      </section>
+
+      <section id="activeWrap" class="card" aria-label="Sessões em andamento" hidden>
+        <div class="cardTitle">Sessões em andamento</div>
+        <div id="activeList" class="list"></div>
+      </section>
+
+      <section class="card" aria-label="Resumo">
+        <div class="cardHeader">
+          <div class="cardTitle">Resumo</div>
+          <select id="range" class="select">
+            <option value="today" selected>Hoje</option>
+            <option value="7d">7 dias</option>
+          </select>
+        </div>
+        <div id="summary" class="summary">
+          <div class="row"><span>tempo total</span><span class="strong" id="sumTime">—</span></div>
+          <div class="row"><span>sessões</span><span class="strong" id="sumCount">—</span></div>
+        </div>
+        <div class="miniTitle">Top domínios</div>
+        <div id="topHosts" class="miniList">—</div>
+      </section>
+
+      <footer class="footer">
+        <div class="hint">Clique no ícone para checar sem abrir nova aba.</div>
+      </footer>
+    </main>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+# Chrome extension local state
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Node / tooling (in case you add later)
+node_modules/
+*.log
+
+# Environment
+.env

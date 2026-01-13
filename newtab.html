@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intenção</title>
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <div class="kicker" id="openedAt"></div>
+        <h1 class="title">Navegação precisa de intenção explícita.</h1>
+        <p class="subtitle" id="subtitle"></p>
+      </header>
+
+      <section class="card" aria-label="Intenção">
+        <div class="delay" id="delay">…</div>
+
+        <div class="form" id="form" hidden>
+          <div id="activeSessionsWrap" class="activeSessions" hidden>
+            <div class="activeHeader">
+              <div class="label">Sessões em andamento</div>
+              <div class="hint">Evite abrir outra aba sem necessidade.</div>
+            </div>
+            <div id="activeSessions" class="activeList"></div>
+          </div>
+
+          <div class="presetBlock">
+            <div class="presetHeader">
+              <div class="label">Ações rápidas</div>
+              <div class="label">Recentes</div>
+            </div>
+            <div class="presetGrid">
+              <div id="presets" class="chips" aria-label="Ações rápidas"></div>
+              <div id="recents" class="chips" aria-label="Ações recentes"></div>
+            </div>
+          </div>
+
+          <label class="label" for="intent">O que você pretende fazer?</label>
+          <textarea
+            id="intent"
+            class="input"
+            placeholder='Ex.: "Pesquisar API do Stripe"'
+            rows="2"
+            maxlength="200"
+          ></textarea>
+
+          <div id="detailWrap" class="detail" hidden>
+            <label class="label" id="detailLabel" for="detail"></label>
+            <input id="detail" class="input" type="text" maxlength="120" />
+            <div class="hint" id="detailHint"></div>
+          </div>
+
+          <div id="clarifyWrap" class="detail" hidden>
+            <label class="label" id="clarifyLabel" for="clarify"></label>
+            <input
+              id="clarify"
+              class="input"
+              type="text"
+              maxlength="140"
+              placeholder="Ex.: resolver X / achar Y / terminar Z"
+            />
+            <div class="hint" id="clarifyHint"></div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label class="label" for="duration">Por quanto tempo?</label>
+              <select id="duration" class="select">
+                <option value="5">5 min</option>
+                <option value="10" selected>10 min</option>
+                <option value="25">25 min</option>
+              </select>
+            </div>
+
+            <div class="col">
+              <label class="label" for="onTimeout">Quando o tempo acabar</label>
+              <select id="onTimeout" class="select">
+                <option value="close" selected>fechar a aba</option>
+                <option value="overlay">mostrar um lembrete</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="start" class="btn" disabled>Liberar navegação</button>
+
+          <p class="hint">Dica: após liberar, use a barra de endereços normalmente.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Hoje">
+        <div class="cardHeader">
+          <h2 class="cardTitle">Rastro</h2>
+          <div class="cardActions">
+            <label class="srOnly" for="range">Período</label>
+            <select id="range" class="select selectSmall">
+              <option value="today" selected>Hoje</option>
+              <option value="7d">7 dias</option>
+            </select>
+            <button id="refresh" class="linkBtn" type="button">atualizar</button>
+          </div>
+        </div>
+        <div id="summary" class="summary"></div>
+
+        <div class="logToolbar" aria-label="Filtro do rastro">
+          <input
+            id="logFilter"
+            class="input inputSmall"
+            type="text"
+            inputmode="search"
+            placeholder="Filtrar por domínio ou intenção…"
+            autocomplete="off"
+          />
+          <button id="clearFilter" class="chip chipSmall" type="button">limpar</button>
+          <div id="logCount" class="kicker"></div>
+        </div>
+
+        <div id="today" class="log logScroll"></div>
+
+        <div class="logFooter">
+          <button id="showMore" class="chip chipSmall" type="button" hidden>mostrar mais</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="newtab.js" type="module"></script>
+  </body>
+</html>
