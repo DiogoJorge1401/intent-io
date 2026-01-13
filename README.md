@@ -47,7 +47,7 @@ Ao clicar no ícone da extensão, abre um popup com:
 ### Presets e recentes
 
 - “Ações rápidas” (presets) e “Recentes” (atalhos) para reduzir atrito quando você já sabe o que quer.
-- Alguns presets exigem detalhe (ex.: “Ver vídeo” e “Ler livro/manga”).
+- Presets preenchem a intenção rapidamente; se ficar vago, o campo “seja específico” entra em ação.
 
 ### Sessão por aba + timer
 

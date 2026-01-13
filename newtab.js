@@ -23,53 +23,28 @@ async function initGate() {
 const PRESETS = [
     {
         id: "video",
-        label: "Ver vídeo",
-        requiresDetail: true,
-        detailLabel: "Qual vídeo/canal?",
-        detailPlaceholder: "Ex.: vídeo X, canal Y",
-        hint: "Se for só um vídeo, escreva qual."
+        label: "Ver vídeo"
     },
     {
         id: "read",
-        label: "Ler livro/manga",
-        requiresDetail: true,
-        detailLabel: "Qual livro/manga?",
-        detailPlaceholder: "Ex.: capítulo 12 de ...",
-        hint: "Torna a intenção específica (e mais difícil de virar fuga)."
+        label: "Ler livro/manga"
     },
     {
         id: "research",
-        label: "Fazer pesquisa",
-        requiresDetail: false,
-        detailLabel: "Sobre o quê? (opcional)",
-        detailPlaceholder: "Ex.: API do Stripe / OAuth",
-        hint: "Opcional, mas ajuda a manter foco."
+        label: "Fazer pesquisa"
     },
     {
         id: "email",
-        label: "Responder e-mails",
-        requiresDetail: false,
-        detailLabel: "Qual e-mail? (opcional)",
-        detailPlaceholder: "Ex.: cliente X / trabalho",
-        hint: "Opcional."
+        label: "Responder e-mails"
     },
     {
         id: "docs",
-        label: "Ler documentação",
-        requiresDetail: false,
-        detailLabel: "Qual doc? (opcional)",
-        detailPlaceholder: "Ex.: MDN fetch / React hooks",
-        hint: "Opcional."
+        label: "Ler documentação"
     }
 ];
 
 function normalize(s) {
     return String(s ?? "").trim().toLowerCase();
-}
-
-function withDetail(base, detail) {
-    const d = String(detail ?? "").trim();
-    return d ? `${base} — ${d}` : base;
 }
 
 function isVagueIntent(text) {
@@ -410,10 +385,6 @@ async function main() {
     const start = document.getElementById("start");
     const presetsEl = document.getElementById("presets");
     const recentsEl = document.getElementById("recents");
-    const detailWrap = document.getElementById("detailWrap");
-    const detailLabel = document.getElementById("detailLabel");
-    const detail = document.getElementById("detail");
-    const detailHint = document.getElementById("detailHint");
     const clarifyWrap = document.getElementById("clarifyWrap");
     const clarifyLabel = document.getElementById("clarifyLabel");
     const clarify = document.getElementById("clarify");
@@ -442,6 +413,9 @@ async function main() {
 
     delay.textContent = "(pausa intencional…)";
     let delayDone = false;
+
+    // Garante que nada do formulário (incluindo inputs) apareça antes do delay.
+    if (form) form.hidden = true;
 
     let activeSessions = [];
 
@@ -494,16 +468,8 @@ async function main() {
     function currentIntentText() {
         const base = (intent.value || "").trim();
         const p = getSelectedPreset();
-        const d = (detail?.value || "").trim();
-
         if (!p) return base;
-
-        // Só força detalhe se o texto ainda estiver "no trilho" do preset.
-        // Se o usuário editar completamente, a intenção manual prevalece.
-        const baseIsPreset = normalize(base) === normalize(p.label) || normalize(base).startsWith(normalize(p.label) + " ") || normalize(base).startsWith(normalize(p.label) + "—");
-        if (!baseIsPreset) return base;
-
-        return withDetail(p.label, d);
+        return base;
     }
 
     function needsClarificationNow() {
@@ -523,43 +489,16 @@ async function main() {
         clarifyHint.textContent = "Intenções vagas viram piloto automático. Uma linha só.";
     }
 
-    function presetNeedsDetailNow() {
-        const p = getSelectedPreset();
-        if (!p) return false;
-        const base = (intent.value || "").trim();
-        const baseIsPreset = normalize(base) === normalize(p.label) || normalize(base).startsWith(normalize(p.label));
-        return Boolean(p.requiresDetail && baseIsPreset);
-    }
-
-    function updateDetailVisibility() {
-        const p = getSelectedPreset();
-        if (!p) {
-            detailWrap.hidden = true;
-            return;
-        }
-
-        // Mostra o campo quando o preset tem detalhe (obrigatório ou opcional)
-        detailWrap.hidden = false;
-        detailLabel.textContent = p.detailLabel;
-        detail.placeholder = p.detailPlaceholder;
-        detailHint.textContent = p.hint || "";
-    }
-
     function updateButton() {
         const text = currentIntentText();
         const okText = text.trim().length > 0;
-
-        let okDetail = true;
-        if (presetNeedsDetailNow()) {
-            okDetail = (detail.value || "").trim().length > 0;
-        }
 
         let okClarify = true;
         if (needsClarificationNow()) {
             okClarify = (clarify?.value || "").trim().length > 0;
         }
 
-        const ok = delayDone && okText && okDetail && okClarify;
+        const ok = delayDone && okText && okClarify;
         start.disabled = !ok;
     }
 
@@ -651,7 +590,6 @@ async function main() {
                 label: clampText(r, 36),
                 onClick: () => {
                     selectedPresetId = null;
-                    updateDetailVisibility();
                     intent.value = r;
                     setActiveChip(presetsEl, null);
                     updateButton();
@@ -671,19 +609,13 @@ async function main() {
                 onClick: () => {
                     selectedPresetId = p.id;
                     setActiveChip(presetsEl, p.id);
-                    updateDetailVisibility();
 
                     // Se o usuário não escreveu nada ainda, preenche com o rótulo do preset.
                     if (!(intent.value || "").trim()) {
                         intent.value = p.label;
                     }
 
-                    // Campo de detalhe: foca para aumentar custo cognitivo quando necessário.
-                    if (detailWrap && !detailWrap.hidden) {
-                        detail.focus();
-                    } else {
-                        intent.focus();
-                    }
+                    intent.focus();
 
                     updateButton();
                 }
@@ -698,7 +630,6 @@ async function main() {
         void loadActiveSessions();
         renderPresets();
         void renderRecents();
-        updateDetailVisibility();
         updateClarifyVisibility();
         updateButton();
     }, DELAY_MS);
@@ -710,7 +641,6 @@ async function main() {
         updateButton();
     });
 
-    detail?.addEventListener("input", updateButton);
     clarify?.addEventListener("input", updateButton);
 
     async function loadRange() {
